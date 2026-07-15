@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if quarto and quarto["id"] %}
+    {% set titulo = "Editar quarto" %}
+    {% set acao = url_for("quartos.atualizar", quarto_id=quarto["id"]) %}
+{% else %}
+    {% set titulo = "Novo quarto" %}
+    {% set acao = url_for("quartos.criar") %}
+{% endif %}
+
+<h2>{{ titulo }}</h2>
+
+<form method="post" action="{{ acao }}" class="formulario">
+    <div class="campo">
+        <label for="numero">Número</label>
+        <input type="text" id="numero" name="numero" required
+               value="{{ quarto['numero'] if quarto else '' }}">
+    </div>
+
+    <div class="campo">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo">
+            {% set rotulos_tipo = {"solteiro": "Solteiro", "casal": "Casal", "suite": "Suíte"} %}
+            {% for opcao in tipos %}
+            <option value="{{ opcao }}"
+                {% if quarto and quarto["tipo"] == opcao %}selected{% endif %}>
+                {{ rotulos_tipo[opcao] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="campo">
+        <label for="preco">Preço da diária (R$)</label>
+        <input type="number" id="preco" name="preco" step="0.01" min="0" required
+               value="{{ quarto['preco'] if quarto else '' }}">
+    </div>
+
+    <div class="campo">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            {% set rotulos_status = {
+                "disponivel": "Disponível",
+                "ocupado": "Ocupado",
+                "manutencao": "Manutenção"
+            } %}
+            {% for opcao in status_opcoes %}
+            <option value="{{ opcao }}"
+                {% if quarto and quarto["status"] == opcao %}selected{% endif %}>
+                {{ rotulos_status[opcao] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="acoes-form">
+        <button type="submit" class="botao">Salvar</button>
+        <a class="botao botao-secundario" href="{{ url_for('quartos.index') }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

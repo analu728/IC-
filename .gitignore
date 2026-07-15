@@ -1,0 +1,15 @@
+# Banco de dados local (dados, não versionar)
+hotel.db
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Configs de IDE/editor
+.vscode/
+.idea/

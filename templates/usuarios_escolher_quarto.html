@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Escolher quarto para {{ usuario["nome"] }}</h2>
+
+{% if quartos %}
+<form method="post"
+      action="{{ url_for('usuarios.confirmar_quarto', usuario_id=usuario['id']) }}"
+      class="formulario">
+    <div class="campo">
+        <label for="quarto_id">Quarto disponível</label>
+        <select id="quarto_id" name="quarto_id">
+            {% for quarto in quartos %}
+            <option value="{{ quarto['id'] }}">
+                Quarto {{ quarto["numero"] }} — {{ quarto["tipo"] }}
+                (R$ {{ "%.2f"|format(quarto["preco"]) }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="acoes-form">
+        <button type="submit" class="botao">Confirmar</button>
+        <a class="botao botao-secundario" href="{{ url_for('usuarios.index') }}">Cancelar</a>
+    </div>
+</form>
+{% else %}
+<p class="vazio">Nenhum quarto disponível no momento.
+    <a href="{{ url_for('usuarios.index') }}">Voltar</a>.</p>
+{% endif %}
+{% endblock %}

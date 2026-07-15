@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% set rotulos_tipo = {"solteiro": "Solteiro", "casal": "Casal", "suite": "Suíte"} %}
+{% set rotulos_status = {
+    "disponivel": "Disponível",
+    "ocupado": "Ocupado",
+    "manutencao": "Manutenção"
+} %}
+
+{% block content %}
+<div class="cabecalho-pagina">
+    <h2>Quartos cadastrados</h2>
+    <a class="botao" href="{{ url_for('quartos.novo') }}">+ Novo quarto</a>
+</div>
+
+{% if quartos %}
+<table class="tabela">
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Tipo</th>
+            <th>Preço (diária)</th>
+            <th>Status</th>
+            <th class="acoes-col">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for quarto in quartos %}
+        <tr>
+            <td>{{ quarto["numero"] }}</td>
+            <td>{{ rotulos_tipo.get(quarto["tipo"], quarto["tipo"]) }}</td>
+            <td>R$ {{ "%.2f"|format(quarto["preco"]) }}</td>
+            <td>
+                <span class="badge badge-{{ quarto['status'] }}">
+                    {{ rotulos_status.get(quarto["status"], quarto["status"]) }}
+                </span>
+            </td>
+            <td class="acoes">
+                <a class="botao botao-pequeno"
+                   href="{{ url_for('quartos.editar', quarto_id=quarto['id']) }}">Editar</a>
+                <form method="post"
+                      action="{{ url_for('quartos.excluir', quarto_id=quarto['id']) }}"
+                      onsubmit="return confirm('Excluir o quarto {{ quarto['numero'] }}?');">
+                    <button type="submit" class="botao botao-pequeno botao-perigo">
+                        Excluir
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="vazio">Nenhum quarto cadastrado.
+    <a href="{{ url_for('quartos.novo') }}">Cadastre o primeiro</a>.</p>
+{% endif %}
+{% endblock %}

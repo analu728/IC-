@@ -1,0 +1,233 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f4f5f7;
+    color: #1f2933;
+    line-height: 1.5;
+}
+
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: #1f2933;
+    color: #fff;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.nav a {
+    color: #cbd2d9;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.nav a:hover {
+    color: #fff;
+}
+
+.cabecalho-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.cabecalho-pagina h2 {
+    margin: 0;
+}
+
+.conteudo {
+    max-width: 860px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+/* Botões */
+.botao {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #1d4ed8;
+}
+
+.botao-pequeno {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+.botao-secundario {
+    background: #9aa5b1;
+}
+
+.botao-secundario:hover {
+    background: #7b8794;
+}
+
+.botao-perigo {
+    background: #dc2626;
+}
+
+.botao-perigo:hover {
+    background: #b91c1c;
+}
+
+/* Tabela */
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tabela th,
+.tabela td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e4e7eb;
+}
+
+.tabela th {
+    background: #f0f2f5;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #52606d;
+}
+
+.tabela tr:last-child td {
+    border-bottom: none;
+}
+
+.acoes-col {
+    width: 160px;
+}
+
+.acoes {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.acoes form {
+    margin: 0;
+}
+
+/* Badges de status */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-disponivel {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-ocupado {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-manutencao {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Formulário */
+.formulario {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-width: 480px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.acoes-form {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+/* Flash messages */
+.flash-area {
+    margin-bottom: 1.5rem;
+}
+
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.flash-sucesso {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.flash-erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.vazio {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    color: #52606d;
+}

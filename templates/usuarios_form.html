@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if usuario and usuario["id"] %}
+    {% set titulo = "Editar usuário" %}
+    {% set acao = url_for("usuarios.atualizar", usuario_id=usuario["id"]) %}
+{% else %}
+    {% set titulo = "Novo usuário" %}
+    {% set acao = url_for("usuarios.criar") %}
+{% endif %}
+
+<h2>{{ titulo }}</h2>
+
+<form method="post" action="{{ acao }}" class="formulario">
+    <div class="campo">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required
+               value="{{ usuario['nome'] if usuario else '' }}">
+    </div>
+
+    <div class="campo">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required
+               value="{{ usuario['email'] if usuario else '' }}">
+    </div>
+
+    <div class="acoes-form">
+        <button type="submit" class="botao">Salvar</button>
+        <a class="botao botao-secundario" href="{{ url_for('usuarios.index') }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
